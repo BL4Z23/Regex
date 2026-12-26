@@ -4,12 +4,13 @@
 //   year   : last 2 digits of a year (26 means 2026)
 
 #include <iostream>
+#include <vector>
 #include <string>
 #include <regex>
 
 using namespace std;
 
-vector<string> roll_no_parser(string line) {
+vector<string> roll_no_parser(const string& line) {
     regex pattern(R"(([a-z]+)/(\d{5})/(\d{2})$)", std::regex::icase);
     std::smatch match;
     vector<string> result;
@@ -19,7 +20,7 @@ vector<string> roll_no_parser(string line) {
         result.push_back(match[2].str());
         result.push_back(match[3].str());
     } else {
-        result.push_back("0");
+        result.emplace_back("0");
     }
     return result;
 }
@@ -44,4 +45,5 @@ int main() {
             cout << "Year -> 20" << result[2] << endl;
         }
     }
+    return 0;
 }
